@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0a08">
+  <meta name="description" content="Place Your Order — BREW & BLOOM SAEED">
+  <title>Order — BREW & BLOOM SAEED</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/header.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<div class="ambient"></div>
+
+<!-- ================= NAV ================= -->
+<header class="navbar" id="navbar">
+  <a href="index.html" class="logo">
+    BREW & BLOOM
+    <span>SAEED</span>
+  </a>
+
+  <nav>
+    <ul class="nav-links">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="menu.html">MENU</a></li>
+      <li><a href="story.html">STORY</a></li>
+      <li><a href="gallery.html">GALLERY</a></li>
+      <li><a href="visit.html">VISIT</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-link">
+      CART <span class="cart-badge">0</span>
+    </a>
+    <a href="order.html" class="btn btn-gold btn-sm">ORDER NOW</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul class="mobile-nav">
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="menu.html">MENU</a></li>
+    <li><a href="story.html">STORY</a></li>
+    <li><a href="gallery.html">GALLERY</a></li>
+    <li><a href="visit.html">VISIT</a></li>
+    <li><a href="cart.html">CART</a></li>
+    <li><a href="order.html">ORDER NOW</a></li>
+  </ul>
+</div>
+
+<main>
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="section-inner">
+      <div class="section-label reveal">Checkout</div>
+      <h1 class="section-title reveal" style="margin-top:16px;">PLACE YOUR<br>ORDER</h1>
+    </div>
+  </section>
+
+  <!-- ORDER CONTENT -->
+  <section class="order-section">
+    <div class="section-inner">
+
+      <!-- SUCCESS MESSAGE -->
+      <div class="order-success" id="orderSuccess">
+        <div class="section-label" style="margin-bottom:12px;">Order Confirmed</div>
+        <h3>Order #<span id="orderIdText"></span></h3>
+        <p id="orderCustomerText"></p>
+        <a href="index.html" class="btn btn-gold">BACK TO HOME <span class="arrow">→</span></a>
+      </div>
+
+      <!-- ORDER LAYOUT -->
+      <div class="order-layout" id="orderLayout">
+        <form class="order-form" id="orderForm">
+          <h3>Customer Details</h3>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="custName">Full Name</label>
+              <input type="text" id="custName" placeholder="Your name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="custPhone">Phone Number</label>
+              <input type="tel" id="custPhone" placeholder="10-digit mobile number" required>
+            </div>
+
+            <div class="form-group">
+              <label for="orderType">Order Type</label>
+              <select id="orderType">
+                <option value="Pickup">Cafe Pickup (Bagh-e-Firdous)</option>
+                <option value="Delivery">Home Delivery</option>
+                <option value="Dine-In">Dine-In Table</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentMode">Payment Method</label>
+              <select id="paymentMode">
+                <option value="UPI / QR">UPI / QR on Pickup or Delivery</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="custAddress">Address / Table Note</label>
+              <input type="text" id="custAddress" placeholder="Delivery address or table preference">
+            </div>
+
+            <div class="form-group full">
+              <label for="custNotes">Special Instructions</label>
+              <textarea id="custNotes" rows="3" placeholder="Less sugar, extra hot, oat milk, etc."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width:100%; margin-top:10px;">
+            CONFIRM ORDER <span class="arrow">→</span>
+          </button>
+        </form>
+
+        <aside class="summary-card">
+          <h3>Your Items</h3>
+
+          <div id="orderSummaryItems"></div>
+
+          <div class="summary-line" style="margin-top:16px;">
+            <span>Subtotal</span>
+            <span id="orderSubtotal">₹0</span>
+          </div>
+
+          <div class="summary-line">
+            <span>GST (5%)</span>
+            <span id="orderTax">₹0</span>
+          </div>
+
+          <div class="summary-line total">
+            <span>Total</span>
+            <span id="orderTotal">₹0</span>
+          </div>
+
+          <a href="cart.html" class="btn" style="margin-top:18px;">
+            EDIT CART
+          </a>
+        </aside>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      BREW & BLOOM SAEED
+      <p>Coffee made slowly. Moments made beautifully.</p>
+    </div>
+
+    <nav class="footer-nav">
+      <a href="index.html">HOME</a>
+      <a href="menu.html">MENU</a>
+      <a href="story.html">STORY</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="visit.html">VISIT</a>
+      <a href="cart.html">CART</a>
+      <a href="order.html">ORDER</a>
+    </nav>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 BREW & BLOOM SAEED</span>
+    <span>CRAFTED WITH COFFEE & GOOD ENERGY</span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+</body>
+</html>

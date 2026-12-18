@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0a08">
+  <meta name="description" content="Menu — BREW & BLOOM SAEED">
+  <title>Menu — BREW & BLOOM SAEED</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/header.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<div class="ambient"></div>
+
+<!-- ================= NAV ================= -->
+<header class="navbar" id="navbar">
+  <a href="index.html" class="logo">
+    BREW & BLOOM
+    <span>SAEED</span>
+  </a>
+
+  <nav>
+    <ul class="nav-links">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="menu.html" class="active">MENU</a></li>
+      <li><a href="story.html">STORY</a></li>
+      <li><a href="gallery.html">GALLERY</a></li>
+      <li><a href="visit.html">VISIT</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-link">
+      CART <span class="cart-badge">0</span>
+    </a>
+    <a href="order.html" class="btn btn-gold btn-sm">ORDER NOW</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul class="mobile-nav">
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="menu.html">MENU</a></li>
+    <li><a href="story.html">STORY</a></li>
+    <li><a href="gallery.html">GALLERY</a></li>
+    <li><a href="visit.html">VISIT</a></li>
+    <li><a href="cart.html">CART</a></li>
+    <li><a href="order.html">ORDER NOW</a></li>
+  </ul>
+</div>
+
+<main>
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="section-inner">
+      <div class="section-label reveal">01 — The Menu</div>
+      <h1 class="section-title reveal" style="margin-top:16px;">THE<br>SIGNATURES</h1>
+      <p class="reveal">Handcrafted coffee and freshly baked treats. Filter by category and add your favourites to cart.</p>
+    </div>
+  </section>
+
+  <!-- MENU LIST -->
+  <section class="menu-section">
+    <div class="section-inner">
+
+      <!-- CATEGORY FILTER -->
+      <div class="category-bar reveal">
+        <button class="cat-btn active" data-category="all">All</button>
+        <button class="cat-btn" data-category="hot">Hot Coffee</button>
+        <button class="cat-btn" data-category="cold">Cold Coffee</button>
+        <button class="cat-btn" data-category="bakery">Bakery</button>
+      </div>
+
+      <div class="menu-list">
+
+        <!-- 01 -->
+        <article class="menu-item reveal" data-category="hot"
+          data-image="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=800&q=80">
+          <div class="menu-number">01</div>
+          <div>
+            <h3 class="menu-name">ESPRESSO</h3>
+            <span class="menu-cat-tag">Hot Coffee</span>
+            <div class="menu-thumb">
+              <img loading="lazy" src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=800&q=80" alt="Espresso">
+            </div>
+          </div>
+          <div class="menu-desc">Rich / Bold / Intense</div>
+          <div class="menu-price">₹140</div>
+          <div class="menu-action">
+            <button class="btn btn-sm add-to-cart-btn"
+              data-id="espresso"
+              data-name="Espresso"
+              data-price="140"
+              data-category="Hot Coffee"
+              data-image="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=800&q=80">
+              + ADD TO CART
+            </button>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="menu-item reveal" data-category="hot"
+          data-image="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80">
+          <div class="menu-number">02</div>
+          <div>
+            <h3 class="menu-name">CARAMEL LATTE</h3>
+            <span class="menu-cat-tag">Hot Coffee</span>
+            <div class="menu-thumb">
+              <img loading="lazy" src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80" alt="Caramel Latte">
+            </div>
+          </div>
+          <div class="menu-desc">Smooth / Sweet / Creamy</div>
+          <div class="menu-price">₹190</div>
+          <div class="menu-action">
+            <button class="btn btn-sm add-to-cart-btn"
+              data-id="caramel-latte"
+              data-name="Caramel Latte"
+              data-price="190"
+              data-category="Hot Coffee"
+              data-image="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80">
+              + ADD TO CART
+            </button>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="menu-item reveal" data-category="cold"
+          data-image="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80">
+          <div class="menu-number">03</div>
+          <div>
+            <h3 class="menu-name">COLD BREW</h3>
+            <span class="menu-cat-tag">Cold Coffee</span>
+            <div class="menu-thumb">
+              <img loading="lazy" src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80" alt="Cold Brew">
+            </div>
+          </div>
+          <div class="menu-desc">Slow / Dark / Refreshing</div>
+          <div class="menu-price">₹180</div>
+          <div class="menu-action">
+            <button class="btn btn-sm add-to-cart-btn"
+              data-id="cold-brew"
+              data-name="Cold Brew"
+              data-price="180"
+              data-category="Cold Coffee"
+              data-image="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80">
+              + ADD TO CART
+            </button>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="menu-item reveal" data-category="hot"
+          data-image="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=800&q=80">
+          <div class="menu-number">04</div>
+          <div>
+            <h3 class="menu-name">MOCHA</h3>
+            <span class="menu-cat-tag">Hot Coffee</span>
+            <div class="menu-thumb">
+              <img loading="lazy" src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=800&q=80" alt="Mocha">
+            </div>
+          </div>
+          <div class="menu-desc">Chocolate / Espresso / Velvet</div>
+          <div class="menu-price">₹210</div>
+          <div class="menu-action">
+            <button class="btn btn-sm add-to-cart-btn"
+              data-id="mocha"
+              data-name="Mocha"
+              data-price="210"
+              data-category="Hot Coffee"
+              data-image="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=800&q=80">
+              + ADD TO CART
+            </button>
+          </div>
+        </article>
+
+        <!-- 05 -->
+        <article class="menu-item reveal" data-category="bakery"
+          data-image="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80">
+          <div class="menu-number">05</div>
+          <div>
+            <h3 class="menu-name">CROISSANT</h3>
+            <span class="menu-cat-tag">Bakery</span>
+            <div class="menu-thumb">
+              <img loading="lazy" src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" alt="Croissant">
+            </div>
+          </div>
+          <div class="menu-desc">Buttery / Fresh / Flaky</div>
+          <div class="menu-price">₹160</div>
+          <div class="menu-action">
+            <button class="btn btn-sm add-to-cart-btn"
+              data-id="croissant"
+              data-name="Croissant"
+              data-price="160"
+              data-category="Bakery"
+              data-image="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80">
+              + ADD TO CART
+            </button>
+          </div>
+        </article>
+
+      </div>
+
+      <div style="margin-top:50px; display:flex; gap:16px; flex-wrap:wrap;">
+        <a href="cart.html" class="btn">VIEW CART <span class="arrow">→</span></a>
+        <a href="order.html" class="btn btn-gold">PROCEED TO ORDER <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="menu-preview" id="menuPreview">
+    <img src="" alt="Menu preview">
+  </div>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      BREW & BLOOM SAEED
+      <p>Coffee made slowly. Moments made beautifully.</p>
+    </div>
+
+    <nav class="footer-nav">
+      <a href="index.html">HOME</a>
+      <a href="menu.html">MENU</a>
+      <a href="story.html">STORY</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="visit.html">VISIT</a>
+      <a href="cart.html">CART</a>
+      <a href="order.html">ORDER</a>
+    </nav>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 BREW & BLOOM SAEED</span>
+    <span>CRAFTED WITH COFFEE & GOOD ENERGY</span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+</body>
+</html>

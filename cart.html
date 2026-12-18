@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0a08">
+  <meta name="description" content="Your Cart — BREW & BLOOM SAEED">
+  <title>Cart — BREW & BLOOM SAEED</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/header.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<div class="ambient"></div>
+
+<!-- ================= NAV ================= -->
+<header class="navbar" id="navbar">
+  <a href="index.html" class="logo">
+    BREW & BLOOM
+    <span>SAEED</span>
+  </a>
+
+  <nav>
+    <ul class="nav-links">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="menu.html">MENU</a></li>
+      <li><a href="story.html">STORY</a></li>
+      <li><a href="gallery.html">GALLERY</a></li>
+      <li><a href="visit.html">VISIT</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav-actions">
+    <a href="cart.html" class="cart-link" style="border-color:var(--gold);color:var(--gold);">
+      CART <span class="cart-badge">0</span>
+    </a>
+    <a href="order.html" class="btn btn-gold btn-sm">ORDER NOW</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul class="mobile-nav">
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="menu.html">MENU</a></li>
+    <li><a href="story.html">STORY</a></li>
+    <li><a href="gallery.html">GALLERY</a></li>
+    <li><a href="visit.html">VISIT</a></li>
+    <li><a href="cart.html">CART</a></li>
+    <li><a href="order.html">ORDER NOW</a></li>
+  </ul>
+</div>
+
+<main>
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="section-inner">
+      <div class="section-label reveal">Your Selection</div>
+      <h1 class="section-title reveal" style="margin-top:16px;">YOUR<br>CART</h1>
+    </div>
+  </section>
+
+  <!-- CART CONTENT -->
+  <section class="cart-section">
+    <div class="section-inner">
+
+      <!-- EMPTY STATE -->
+      <div class="empty-state" id="cartEmpty" style="display:none;">
+        <h3>Your Cart Is Empty</h3>
+        <p>Looks like you haven't added any coffee or treats yet.</p>
+        <a href="menu.html" class="btn btn-gold">EXPLORE MENU <span class="arrow">→</span></a>
+      </div>
+
+      <!-- CART LAYOUT -->
+      <div class="cart-layout" id="cartLayout">
+        <div class="cart-items" id="cartItemsContainer"></div>
+
+        <aside class="summary-card">
+          <h3>Order Summary</h3>
+
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">₹0</span>
+          </div>
+
+          <div class="summary-line">
+            <span>GST (5%)</span>
+            <span id="cartTax">₹0</span>
+          </div>
+
+          <div class="summary-line total">
+            <span>Total</span>
+            <span id="cartTotal">₹0</span>
+          </div>
+
+          <a href="order.html" class="btn btn-gold">
+            PROCEED TO ORDER <span class="arrow">→</span>
+          </a>
+
+          <a href="menu.html" class="btn" style="margin-top:12px;">
+            ADD MORE ITEMS
+          </a>
+        </aside>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      BREW & BLOOM SAEED
+      <p>Coffee made slowly. Moments made beautifully.</p>
+    </div>
+
+    <nav class="footer-nav">
+      <a href="index.html">HOME</a>
+      <a href="menu.html">MENU</a>
+      <a href="story.html">STORY</a>
+      <a href="gallery.html">GALLERY</a>
+      <a href="visit.html">VISIT</a>
+      <a href="cart.html">CART</a>
+      <a href="order.html">ORDER</a>
+    </nav>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 BREW & BLOOM SAEED</span>
+    <span>CRAFTED WITH COFFEE & GOOD ENERGY</span>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/cart.js"></script>
+</body>
+</html>
