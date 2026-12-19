@@ -1,11 +1,15 @@
 /* =========================
-   CART STORAGE HELPERS
+   CONFIG
 ========================= */
 
 const CART_KEY = "brewBloomCart";
 const WHATSAPP_NUMBER = "919226460424";
-const UPI_ID = "9226460424@yesfam"; // Yahan apna real UPI ID daalo
+const UPI_ID = "9226460424@fam"; // Yahan apna real UPI ID daalo
 const UPI_NAME = "BREW & BLOOM SAEED";
+
+/* =========================
+   CART STORAGE HELPERS
+========================= */
 
 function getCart() {
   try {
@@ -18,6 +22,7 @@ function getCart() {
 function saveCart(cart) {
   localStorage.setItem(CART_KEY, JSON.stringify(cart));
   updateCartBadge();
+  updateFloatingCartBar();
 }
 
 function updateCartBadge() {
@@ -75,6 +80,42 @@ document.addEventListener("click", (e) => {
   saveCart(cart);
   showToast(`${item.name} added to cart`);
 });
+
+/* =========================
+   FLOATING CART BAR
+========================= */
+
+function updateFloatingCartBar() {
+  const page = window.location.pathname.toLowerCase();
+  if (page.includes("cart.html") || page.includes("order.html")) return;
+
+  let bar = document.getElementById("floatingCartBar");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "floatingCartBar";
+    bar.className = "floating-cart-bar";
+    bar.innerHTML = `
+      <div class="fcb-info">
+        <strong id="fcbCount">0 Items</strong>
+        <span id="fcbTotal">₹0</span>
+      </div>
+      <a href="cart.html" class="btn btn-gold btn-sm">VIEW CART →</a>
+    `;
+    document.body.appendChild(bar);
+  }
+
+  const cart = getCart();
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  if (count > 0) {
+    document.getElementById("fcbCount").textContent = `${count} ${count === 1 ? "Item" : "Items"} in Cart`;
+    document.getElementById("fcbTotal").textContent = `Subtotal: ₹${subtotal}`;
+    bar.classList.add("show");
+  } else {
+    bar.classList.remove("show");
+  }
+}
 
 /* =========================
    CART PAGE RENDERING
@@ -152,6 +193,38 @@ window.removeItem = function (id) {
 };
 
 /* =========================
+   DYNAMIC UPI QR GENERATOR
+========================= */
+
+function updateUpiQr() {
+  const qrBox = document.getElementById("upiQrBox");
+  const qrImg = document.getElementById("upiQrImg");
+  const amtText = document.getElementById("upiAmountText");
+  const payLink = document.getElementById("upiPayLink");
+  const paymentMode = document.getElementById("paymentMode");
+  if (!qrBox || !qrImg || !paymentMode) return;
+
+  const cart = getCart();
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const total = subtotal + Math.round(subtotal * 0.05);
+
+  if (paymentMode.value === "UPI / QR" && total > 0) {
+    const upiUri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_NAME)}&am=${total}&cu=INR`;
+    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
+    amtText.textContent = `₹${total}`;
+    payLink.href = upiUri;
+    qrBox.style.display = "block";
+  } else {
+    qrBox.style.display = "none";
+  }
+}
+
+const paymentSelect = document.getElementById("paymentMode");
+if (paymentSelect) {
+  paymentSelect.addEventListener("change", updateUpiQr);
+}
+
+/* =========================
    ORDER PAGE RENDERING & SUBMIT
 ========================= */
 
@@ -166,6 +239,7 @@ function renderOrderPage() {
     document.getElementById("orderSubtotal").textContent = "₹0";
     document.getElementById("orderTax").textContent = "₹0";
     document.getElementById("orderTotal").textContent = "₹0";
+    updateUpiQr();
     return;
   }
 
@@ -187,6 +261,7 @@ function renderOrderPage() {
   document.getElementById("orderSubtotal").textContent = `₹${subtotal}`;
   document.getElementById("orderTax").textContent = `₹${tax}`;
   document.getElementById("orderTotal").textContent = `₹${total}`;
+  updateUpiQr();
 }
 
 const orderForm = document.getElementById("orderForm");
@@ -244,78 +319,12 @@ if (orderForm) {
     saveCart([]);
   });
 }
-/* =========================
-   FLOATING CART BAR
-========================= */
 
-function updateFloatingCartBar() {
-  // Cart aur Order pages par floating bar nahi dikhana
-  const page = window.location.pathname.toLowerCase();
-  if (page.includes("cart.html") || page.includes("order.html")) return;
-
-  let bar = document.getElementById("floatingCartBar");
-  if (!bar) {
-    bar = document.createElement("div");
-    bar.id = "floatingCartBar";
-    bar.className = "floating-cart-bar";
-    bar.innerHTML = `
-      <div class="fcb-info">
-        <strong id="fcbCount">0 Items</strong>
-        <span id="fcbTotal">₹0</span>
-      </div>
-      <a href="cart.html" class="btn btn-gold btn-sm">VIEW CART →</a>
-    `;
-    document.body.appendChild(bar);
-  }
-
-  const cart = getCart();
-  const count = cart.reduce((sum, item) => sum + item.qty, 0);
-  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-  if (count > 0) {
-    document.getElementById("fcbCount").textContent = `${count} ${count === 1 ? "Item" : "Items"} in Cart`;
-    document.getElementById("fcbTotal").textContent = `Subtotal: ₹${subtotal}`;
-    bar.classList.add("show");
-  } else {
-    bar.classList.remove("show");
-  }
-}
-
-/* =========================
-   DYNAMIC UPI QR GENERATOR
-========================= */
-
-function updateUpiQr() {
-  const qrBox = document.getElementById("upiQrBox");
-  const qrImg = document.getElementById("upiQrImg");
-  const amtText = document.getElementById("upiAmountText");
-  const payLink = document.getElementById("upiPayLink");
-  const paymentMode = document.getElementById("paymentMode");
-  if (!qrBox || !qrImg || !paymentMode) return;
-
-  const cart = getCart();
-  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const total = subtotal + Math.round(subtotal * 0.05);
-
-  if (paymentMode.value === "UPI / QR" && total > 0) {
-    const upiUri = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(UPI_NAME)}&am=${total}&cu=INR`;
-    qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUri)}`;
-    amtText.textContent = `₹${total}`;
-    payLink.href = upiUri;
-    qrBox.style.display = "block";
-  } else {
-    qrBox.style.display = "none";
-  }
-}
-
-const paymentSelect = document.getElementById("paymentMode");
-if (paymentSelect) {
-  paymentSelect.addEventListener("change", updateUpiQr);
-}
 /* =========================
    INIT ON PAGE LOAD
 ========================= */
 
 updateCartBadge();
+updateFloatingCartBar();
 renderCartPage();
 renderOrderPage();
