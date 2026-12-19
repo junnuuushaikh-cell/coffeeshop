@@ -114,7 +114,7 @@
             <div class="form-group">
               <label for="paymentMode">Payment Method</label>
               <select id="paymentMode">
-                <option value="UPI / QR">UPI / QR on Pickup or Delivery</option>
+                <option value="UPI / QR">UPI / QR</option>
                 <option value="Cash">Cash</option>
               </select>
             </div>
@@ -130,8 +130,22 @@
             </div>
           </div>
 
+          <!-- DYNAMIC UPI QR BOX -->
+          <div class="upi-qr-box" id="upiQrBox">
+            <h4>Scan & Pay via UPI</h4>
+            <p>GPay, PhonePe, Paytm ya kisi bhi UPI app se scan karo</p>
+            <div class="upi-qr-frame">
+              <img id="upiQrImg" src="" alt="UPI Payment QR Code">
+            </div>
+            <div class="upi-amount-tag">Amount: <span id="upiAmountText">₹0</span></div>
+            <a id="upiPayLink" href="#" class="btn btn-sm" style="width:100%;">
+              PAY DIRECTLY VIA UPI APP →
+            </a>
+            <div class="upi-note">Payment ke baad neeche CONFIRM ORDER dabakar screenshot WhatsApp par bhej dein.</div>
+          </div>
+
           <button type="submit" class="btn btn-gold" style="width:100%; margin-top:10px;">
-            CONFIRM ORDER <span class="arrow">→</span>
+            CONFIRM ORDER ON WHATSAPP <span class="arrow">→</span>
           </button>
         </form>
 
