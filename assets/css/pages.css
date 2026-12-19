@@ -814,6 +814,139 @@
   color: var(--gold);
   margin-bottom: 12px;
 }
+/* =========================
+   VEG & BESTSELLER BADGES
+========================= */
+
+.menu-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.veg-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid #2ecc71;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.veg-badge::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: #2ecc71;
+  border-radius: 50%;
+}
+
+.bestseller-badge {
+  padding: 2px 8px;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: rgba(213, 179, 122, 0.16);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 2px;
+}
+
+/* =========================
+   FLOATING CART BAR
+========================= */
+
+.floating-cart-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%) translateY(140%);
+  width: min(560px, calc(100% - 28px));
+  z-index: 900;
+  background: rgba(24, 16, 12, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--gold);
+  padding: 13px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  transition: transform 0.35s var(--ease);
+}
+
+.floating-cart-bar.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+.fcb-info strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ivory);
+  letter-spacing: 0.04em;
+}
+
+.fcb-info span {
+  font-size: 11px;
+  color: var(--gold);
+}
+
+/* =========================
+   DYNAMIC UPI QR BOX
+========================= */
+
+.upi-qr-box {
+  margin: 22px 0;
+  padding: 24px;
+  background: var(--black);
+  border: 1px solid var(--gold);
+  text-align: center;
+}
+
+.upi-qr-box h4 {
+  font-family: var(--serif);
+  font-size: 26px;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.upi-qr-box p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.upi-qr-frame {
+  display: inline-block;
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+
+.upi-qr-frame img {
+  width: 190px;
+  height: 190px;
+  display: block;
+}
+
+.upi-amount-tag {
+  font-family: var(--serif);
+  font-size: 24px;
+  color: var(--ivory);
+  margin-bottom: 12px;
+}
+
+.upi-note {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 10px;
+}
 
 .order-success p {
   color: var(--muted);
